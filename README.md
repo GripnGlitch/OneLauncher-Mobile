@@ -106,3 +106,41 @@ and uses the new entry as the GitHub release body, which is what the launcher's 
 ## Code signing
 
 This program uses free code signing provided by [SignPath.io](https://signpath.io?utm_source=foundation&utm_medium=github&utm_campaign=0install), and a certificate by the [SignPath Foundation](https://signpath.org?utm_source=foundation&utm_medium=github&utm_campaign=0install). We thank them very much to their contributions to OSS software!
+
+## Android
+
+The original OneClient application is a Rust desktop Minecraft launcher. The
+separate [`android-app/`](./android-app/) project is a native Java Android
+companion prototype; it is not a port of the desktop launcher and does not
+install or run Minecraft Java Edition. Its current features are a touch-first
+feature inventory, local appearance/tap-target preferences, read-only searches
+against the public Modrinth API, and links to official project pages. It does
+not install projects. Desktop accounts, instances, game launch, and other
+integrations remain unavailable on Android.
+
+See [`ANDROID_ARCHITECTURE.md`](./ANDROID_ARCHITECTURE.md),
+[`ANDROID_FEATURE_MATRIX.md`](./ANDROID_FEATURE_MATRIX.md),
+[`ANDROID_MIGRATION_PLAN.md`](./ANDROID_MIGRATION_PLAN.md),
+[`ANDROID_PROGRESS.md`](./ANDROID_PROGRESS.md),
+[`ANDROID_TEST_REPORT.md`](./ANDROID_TEST_REPORT.md),
+[`SELF_CRITIQUE.md`](./SELF_CRITIQUE.md), and
+[`THIRD_PARTY_LICENSES.md`](./THIRD_PARTY_LICENSES.md) for architecture,
+feature status, plan, test evidence, review findings, and license caveats.
+[`ANDROID_MIGRATION.md`](./ANDROID_MIGRATION.md) provides the initial
+repository analysis and disposition.
+
+### Build the Android companion
+
+Install Android Studio or the Android SDK (platform 35 and build tools), JDK 17
+or newer, and Gradle 8.9. Then build and test from the repository root:
+
+```sh
+gradle -p android-app assembleDebug
+gradle -p android-app testDebugUnitTest
+```
+
+The debug APK is written to
+`android-app/app/build/outputs/apk/debug/app-debug.apk`. The app supports
+Android 6.0 (API 23) and later. Emulator/device verification is still required
+for release readiness; see the migration document for the checks available in
+the current environment.

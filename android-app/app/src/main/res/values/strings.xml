@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">OneClient Mobile</string>
+    <string name="app_subtitle">A native Android companion</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_features">Features</string>
+    <string name="nav_settings">Settings</string>
+</resources>
